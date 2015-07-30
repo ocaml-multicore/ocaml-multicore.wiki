@@ -53,6 +53,8 @@ Marking all values at once takes far too long, so we break up the work into smal
 
 2b. All `MARKED` values which point to `UNMARKED` values are on the mark stack of at least one domain.
 
+To maintain this invariant, when a value on the major heap is mutated, the new pointee is marked and placed on the mark stack of the domain that did the mutation. This is called **darkening** the pointee, and is done by `caml_darken` in [`major_gc.c`](https://github.com/ocamllabs/ocaml-multicore/blob/master/byterun/major_gc.c). Maintaining invariant #2b in this way is known as the Dijkstra barrier.
+
 This specifies "at least one" instead of "exactly one" domain, so it's possible for an object to be marked twice. This risks a small amount of duplicate work, but won't cause problems since marking is an idempotent operation (it amounts to changing some bits in the header from `UNMARKED` to `MARKED`). By allowing this duplicate work, we avoid needing mutual exclusion between domains marking the same object, and so can use unsynchronised operations to do the actual marking. See `caml_mark_object` in [`shared_heap.c`](https://github.com/ocamllabs/ocaml-multicore/blob/master/byterun/shared_heap.c).
 
 When it is time to complete a GC cycle, each domain first ensures that all of its roots are `MARKED` (ensuring condition #1). Then, each domain marks objects on its mark stack until its mark stack is empty.  Once all domains have empty mark stacks, the original condition #2 holds and the GC cycle completes.
@@ -60,3 +62,25 @@ When it is time to complete a GC cycle, each domain first ensures that all of it
 Generally, only a small amount of marking is done at the end of a GC cycle, since most objects will have been marked during the cycle. The above process is more to verify that marking has completed, rather than to do a significant amount of marking.
 
 Right now, domains do not load-balance marking. They should.
+
+# Multiple stacks
+
+As well as heavyweight domains corresponding to system threads, multicore OCaml supports lightweight fibers. Fibers have their own stacks, and are subject to garbage collection.
+
+Unlike most other data in OCaml, the stack is continually modified. Every function call pushes and pops values (local variables) to the stack. The write barrier described above, which checks for `MARKED` to `UNMARKED` pointers and major to minor pointers is far too expensive to run every time a local variable is initialised.
+
+So, we temporarily suspend invariant #2b for stacks. Stacks may point to `UNMARKED` values, even though the stack itself is `MARKED`.
+
+For the currently-running stack, this poses no problem. The values pointed to by the currently-running stack are roots, and so are marked at the end of a GC cycle, restoring invariant #2b.
+
+However, stacks that are not currently running may violate #2b. We call any stack which may violate this invariant **dirty**. Each domain keeps track of its set of dirty stacks. So, invariant #2b is relaxed to the following:
+
+2c. All `MARKED` values which point to `UNMARKED` values are either:
+ - on the mark stack of at least one domain, or
+ - dirty stacks
+
+Whenever a domain context-switches from one stack to another, if the old stack is on the major heap then it is dirtied. This maintains invariant #2c without needing to instrument accesses to local variables.
+
+Before a GC cycle completes, each domain **cleans** its dirty stacks, by darkening every value pointed to by one of its dirty stacks. When every domain has no dirty stacks, invariant #2b holds and GC can proceed as before.
+
+Strictly speaking, it is only necessary for a domain to clean its dirty stacks right before the GC cycle completes. Domains actually do this at every minor GC, for several reasons: to prevent the set of dirty stacks growing large, because recently-dirtied stacks are likely in cache and cheap to scan, and to minimise time spent at the completion of a GC cycle.
