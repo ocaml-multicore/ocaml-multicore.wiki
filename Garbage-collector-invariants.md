@@ -41,7 +41,7 @@ These conditions imply that all `UNMARKED` objects are dead. When this happens, 
 
 Rather than iterating over the heap, this is done by relabelling: the bit-pattern previously used for `MARKED` is now used for `UNMARKED`, that used for `UNMARKED` is now used for `GARBAGE`, and that used for `GARBAGE` is now used for `MARKED`. (This technique is from the [VCGC](http://doc.cat-v.org/inferno/concurrent_gc/concurrent_gc.pdf) collector).
 
-Enforcing condition #3 (that there are no `GARBAGE` objects) is the job of the sweeper, which finds `GARBAGE` objects and makes them available for allocation by adding them to freelists. The sweeper is described elsewhere. Here, we're concerned with enforcing conditions #1 and #2.
+Enforcing condition #3 (that there are no `GARBAGE` objects) is the job of the sweeper, which finds `GARBAGE` objects and makes them available for allocation by adding them to freelists. The sweeper is [[described elsewhere|Major-heap-allocation-and-sweeping]]. Here, we're concerned with enforcing conditions #1 and #2.
 
 A very simple GC could enforce conditions #1 and #2 directly, by stopping all domains and marking objects until the conditions become true. Such a collector causes truly obscene pauses, so we complicate matters in the name of performance by relaxing conditions #1 and #2.
 
