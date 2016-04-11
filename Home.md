@@ -1,1 +1,21 @@
-Welcome to the ocaml-multicore wiki!
+Welcome to the Multicore OCaml development wiki! The goal of Multicore OCaml is to add shared memory multicore parallelism to OCaml. The sidebar has links to design/implementation notes. Below is a collection of resources elsewhere on the web relating to Multicore OCaml development.
+
+## Articles
+
+* [A "sane" design for Multicore OCaml](http://www.cl.cam.ac.uk/~sd601/multicore.md), Jan 2014: Initial design document for multicore OCaml. The GC design mostly remains the same.
+* [Effective concurrency with Algebraic Effects](kcsrk.info/ocaml/multicore/2015/05/20/effects-multicore/), May 2015: A gentle introduction to concurrency story of Multicore OCaml.
+* [Pearls of Algebraic Effects and Handlers](http://kcsrk.info/ocaml/multicore/effects/2015/05/27/more-effects/), May 2015: More examples illustrating the power of algebraic effects and handlers abstraction.
+* [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, Sep 2014.
+
+## Talks
+
+* [Effective Concurrency with Algebraic Effects](http://kcsrk.info/slides/OCaml15.pdf), OCaml workshop, Sep 2015.
+* [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, Sep 2014. ([video](https://www.youtube.com/watch?v=FzmQTC_X5R4&list=UUP9g4dLR7xt6KzCYntNqYcw)).
+* [Concurrent & Multicore OCaml: A deep dive](https://speakerdeck.com/kayceesrk/concurrent-and-multicore-ocaml-a-deep-dive), Jan 2016.
+* [Arrows and Reagents](https://speakerdeck.com/kayceesrk/arrows-and-reagents), Mar 2016.
+
+## Repos
+
+* [OCaml-effects](https://github.com/ocamllabs/ocaml-effects): OCaml with support for (unchecked) algebraic effects and handlers. Multicore OCaml story is composed of two parts: concurrency (through algebraic effects and handlers) and parallelism (through domains and a new multicore GC). `OCaml-effects` is vanilla OCaml with algebraic effects but with parallelism support.
+* [ocaml-eff-example](https://github.com/kayceesrk/ocaml-eff-example): A collection of algebraic effects and handlers examples. 
+* [Reagents](https://github.com/ocamllabs/reagents): A composable lock-free synchronization library for Multicore OCaml.
