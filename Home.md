@@ -2,7 +2,7 @@ Welcome to the Multicore OCaml development wiki! The goal of Multicore OCaml is 
 
 ## Articles
 
-* [A "sane" design for Multicore OCaml](https://github.com/ocamllabs/compiler-hacking/wiki/Multicore-runtime), March 2014: Initial design document for multicore OCaml. The GC design mostly remains the same.
+* [Multicore Runtime](https://github.com/ocamllabs/compiler-hacking/wiki/Multicore-runtime), March 2014: Initial design document for multicore OCaml. The GC design mostly remains the same.
 * [Effective concurrency with Algebraic Effects](kcsrk.info/ocaml/multicore/2015/05/20/effects-multicore/), May 2015: A gentle introduction to concurrency story of Multicore OCaml.
 * [Pearls of Algebraic Effects and Handlers](http://kcsrk.info/ocaml/multicore/effects/2015/05/27/more-effects/), May 2015: More examples illustrating the power of algebraic effects and handlers abstraction.
 * [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, Sep 2014.
