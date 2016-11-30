@@ -8,7 +8,7 @@ replacements need to be made:
 | Stock OCaml        | Multicore OCaml |
 | -------------: |:-------------|
 | `a = Field(x, i);` | `a = Field_imm(x, i);` (if known immutable), or <br /> `caml_read_field(x, i, &a);` (otherwise) |
-| `caml_modify(&Field(x,i), a);` | `caml_initialize_field(x, i, a);` (when initializing) <br /> `caml_modify_field(x, i, a);` (when modifying) |
+| `caml_modify(&Field(x,i), a);` | `caml_initialize_field(x,i,a);` (when initializing) <br /> `caml_modify_field(x, i, a);` (when modifying) |
 | `caml_intialize(&Field(x,i), a);` | `caml_initialize_field(x, i, a);` |
 | `Field(x, i) = a;` | `caml_initialize_field(x, i, a);` |
 
