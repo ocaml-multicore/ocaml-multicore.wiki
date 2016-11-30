@@ -8,8 +8,8 @@ replacements need to be made:
 | Stock OCaml        | Multicore OCaml |
 | -------------: |:-------------|
 | `a = Field(x, i);` | `a = Field_imm(x, i);` (if known immutable), or <br /> `caml_read_field(x, i, &a);` (otherwise) |
-| `caml_modify(&Field(x,i), a);` | `caml_initialize_field(x,i,a);` (if initializing)<br /> `caml_modify_field(x, i, a);` (if modifying) |
-| `caml_intialize(&Field(x,i),a);` | `caml_initialize_field(x, i, a);` |
+| `caml_modify(&Field(x, i), a);` | `caml_initialize_field(x, i, a);` (if initializing)<br /> `caml_modify_field(x, i, a);` (if modifying) |
+| `caml_initialize(&Field(x, i), a);` | `caml_initialize_field(x, i, a);` |
 | `Field(x, i) = a;` | `caml_initialize_field(x, i, a);` |
 
 *NB*: Unlike stock OCaml's `caml_initialize`, multicore's `caml_initialize_field` may call the GC, and so all values must be protected (with `CAMLparamN` or similar) before using it.
