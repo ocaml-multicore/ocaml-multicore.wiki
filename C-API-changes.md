@@ -12,6 +12,8 @@ replacements need to be made:
 | `caml_intialize(&Field(x,i), a);` | `caml_initialize_field(x, i, a);` |
 | `Field(x, i) = a;` | `caml_initialize_field(x, i, a);` |
 
+*NB*: Unlike stock OCaml's `caml_initialize`, multicore's `caml_initialize_field` may call the GC, and so all values must be protected (with `CAMLparamN` or similar) before using it.
+
 Use of the following convenience functions is not strictly necessary, but they will perform slightly better than the alternative in cases where they apply:
 
 | Stock OCaml | Multicore OCaml |
