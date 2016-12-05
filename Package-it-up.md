@@ -1,4 +1,4 @@
-Instructions for publishing on `multicore-opam`. This is basically what worked for me. The workflow needs to be refined. 
+Instructions for building packages & publishing on `multicore-opam`. This is basically what worked for me. The workflow needs to be refined. 
 
 * Use [carcass](https://github.com/dbuenzli/carcass) to create the directory structure. You will most probably need to do `carcass bone opam/topkg`. For more information, see `carcass help basics`, `carcass info bones`.
 * Create a repo on github for the package. `git init` locally and push the initial commit. 
