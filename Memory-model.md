@@ -178,7 +178,7 @@ atomics should be used. We rewrite the program, making `flag` an
 
     thread 1:
     1. message := 42
-    2. Atomic.set true
+    2. Atomic.set true // Typo? Atomic.set flag true
 
     thread 2:
     3. let seen = Atomic.get flag in
