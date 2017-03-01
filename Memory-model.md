@@ -22,7 +22,8 @@ axiomatic memory models it may take longer to understand.
 
 ## Happens-before
 
-When a single-threaded OCaml program runs, it generates a sequence of
+We can reason about the interaction between a running OCaml program
+and its memory by considering the trace of the program, a sequence of
 **events**, such as reading a value from or writing a value to a `ref`
 (This document uses `ref` as a shorthand for "mutable location": the
 same rules apply to mutable record fields and mutable object members
