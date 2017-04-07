@@ -88,31 +88,33 @@ Stack grows downward from high to low. The address Stack_high(stack) > Stack_bas
     
 `sp` value is valid when the stack is not active i.e, stack is a continuation. `dirty` is true if the stack needs to be scanned by the GC; signifies that the stack has been mutated since the last GC. `hval`/`hexn`/`heff` is the closure for handler returning value/exception/effect. `parent` is the pointer to the parent stack. 
     
-# C Calling convention (unix on x86-64)
+# ABI: Unix on x86-64
 
-## Arguments
+## C Calling convention 
+
+### Arguments
 
 integer arguments (in order): %rdi, %rsi, %rdx, %rcx, %r8, %r9   
 floating point arguments: %xmm0–%xmm7   
 
-## Return
+### Return
 
 integer: %rax, %rdx   
 floating point: %xmm0, %xmm1   
 
-## Callee-saved registers (preserved across calls)
+### Callee-saved registers (preserved across calls)
 
 %rbx, %rbp, %r12-r15  
 
 For more information, see [2].  
 
-# OCaml Calling convention
+## OCaml Calling convention
 
-## No callee-saved registers
+### No callee-saved registers
 
 This is makes exception handlers really cheap. There is no need to save registers when entering a try block other than saving the stack pointer. Raising an exception just needs to restore the stack pointer. For the same reason, context switches become really cheap. There is no need to save registers when capturing a continuation. For more information, see [1].
 
-## Calling convention
+### Calling convention
 
 The information has been gleaned from [`asmcomp/amd64/proc.ml`](https://github.com/ocaml/ocaml/blob/trunk/asmcomp/amd64/proc.ml). 
   
@@ -140,6 +142,40 @@ Linux's dynamic loader also destroys r10. The rest are passed on the stack, left
  * rax: OCaml function result
  * xmm0 - xmm9: OCaml floating-point function arguments
  * xmm0: OCaml floating-point function result
+
+# ABI: Unix on aarch64
+
+## OCaml register map
+
+    Integer register map:
+      x0 - x15              general purpose (caller-save)                                                  
+      x16, x17              temporaries (used by call veeners)
+      x18                   platform register (reserved)                                                   
+      x19 - x25             general purpose (callee-save)                                                  
+      x26                   trap pointer                                                                   
+      x27                   alloc pointer
+      x28                   alloc limit                                                                    
+      x29                   frame pointer                                                                  
+      x30                   return address                                                                 
+      sp / xzr              stack pointer / zero register
+    Floating-point register map:                                                                          
+      d0 - d7               general purpose (caller-save)                                                  
+      d8 - d15              general purpose (callee-save)                                                  
+      d16 - d31             generat purpose (caller-save)                                                  
+
+## OCaml calling convention
+
+    first integer args in r0...r15
+    first float args in d0...d15
+      remaining args on stack.
+    Return values in r0...r15 or d0...d15.
+
+## C calling convention
+
+    first integer args in r0...r7
+    first float args in d0...d7
+      remaining args on stack.
+    Return values in r0...r1 or d0.
 
 # Native codegen
 
