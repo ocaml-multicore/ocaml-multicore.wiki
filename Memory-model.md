@@ -51,7 +51,7 @@ irreflexive (no event happens before itself).
 
 The API for synchronisation constructs will generally specify
 happens-before relationships. For instance, a mutex specifies that one
-threads `Lock` operation happens before the corresponding `Unlock`,
+thread's `Lock` operation happens before the corresponding `Unlock`,
 and that the `Unlock` happens before the next thread's `Lock`. Below,
 the happens-before relationships are specified for `refs` and atomic
 references (`Atomic.t`).
