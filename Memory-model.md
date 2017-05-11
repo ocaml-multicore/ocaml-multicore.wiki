@@ -15,7 +15,7 @@ very low-level synchronisation libraries or hacking on the compiler
 code, you're doing it wrong).
 
 For all of the details, you should read and play with the
-[formal specification](https://gist.github.com/stedolan/a6c74824df26df62651fc3b04a9f341f)  of the memory ordering guarantees,
+[formal specification](https://github.com/ocamllabs/ocaml-memory-model)  of the memory ordering guarantees,
 specified using [herd](http://diy.inria.fr). The formal spec is more precise and much,
 much shorter than this document, but if you're not familiar with
 axiomatic memory models it may take longer to understand.
