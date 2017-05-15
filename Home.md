@@ -6,7 +6,7 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 
 ## Articles
 
-* [Concurrent System Programming with Effect Handlers](kcsrk.info/papers/system_effects_may_17.pdf), May 2017: Using effect handler for writing concurrent programs that interacts with the operating system.
+* [Concurrent System Programming with Effect Handlers](http://kcsrk.info/papers/system_effects_may_17.pdf), May 2017: Using effect handler for writing concurrent programs that interacts with the operating system.
 * [Effective concurrency with Algebraic Effects](http://kcsrk.info/ocaml/multicore/2015/05/20/effects-multicore/), May 2015: A gentle introduction to concurrency story of Multicore OCaml.
 * [Pearls of Algebraic Effects and Handlers](http://kcsrk.info/ocaml/multicore/effects/2015/05/27/more-effects/), May 2015: More examples illustrating the power of algebraic effects and handlers abstraction.
 * [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, Sep 2014.
