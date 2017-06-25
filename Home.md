@@ -18,7 +18,7 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 * [Arrows and Reagents](https://speakerdeck.com/kayceesrk/arrows-and-reagents), Mar 2016.
 * [Concurrent & Multicore OCaml: A deep dive](https://speakerdeck.com/kayceesrk/concurrent-and-multicore-ocaml-a-deep-dive), Jan 2016.
 * [Effective Concurrency with Algebraic Effects](http://kcsrk.info/slides/OCaml15.pdf), OCaml workshop, Sep 2015.
-* [Multicore OCaml](https://www.cl.cam.ac.uk/~sd601/papers/multicore_slides.pdf), OCaml workshop, Sep 2014. ([video](https://www.youtube.com/watch?v=FzmQTC_X5R4&list=UUP9g4dLR7xt6KzCYntNqYcw)).
+* [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, Sep 2014. ([video](https://www.youtube.com/watch?v=FzmQTC_X5R4&list=UUP9g4dLR7xt6KzCYntNqYcw)).
 
 ## Repos
 
