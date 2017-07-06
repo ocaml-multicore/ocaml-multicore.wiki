@@ -26,4 +26,4 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 * [Aeio](https://github.com/kayceesrk/ocaml-aeio): Asynchronous effect-based IO.
 * [effects-examples](https://github.com/kayceesrk/ocaml-eff-example): A collection of algebraic effects and handlers examples. 
 * [Reagents](https://github.com/ocamllabs/reagents): A composable lock-free synchronization library for Multicore OCaml.
-* [OCaml-effects](https://github.com/ocamllabs/ocaml-effects): OCaml with support for (unchecked) algebraic effects and handlers. Multicore OCaml story is composed of two parts: concurrency (through algebraic effects and handlers) and parallelism (through domains and a new multicore GC). `OCaml-effects` is vanilla OCaml with algebraic effects but with parallelism support.
+* [OCaml-effects](https://github.com/ocamllabs/ocaml-effects): OCaml with support for (unchecked) algebraic effects and handlers. Multicore OCaml story is composed of two parts: concurrency (through algebraic effects and handlers) and parallelism (through domains and a new multicore GC). `OCaml-effects` is vanilla OCaml with algebraic effects but without parallelism support.
