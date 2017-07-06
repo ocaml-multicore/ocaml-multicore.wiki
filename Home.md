@@ -14,6 +14,7 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 
 ## Talks
 
+* [A deep dive into Multicore OCaml GC](https://speakerdeck.com/kayceesrk/multicore-ocaml-gc), June 2017.
 * [Reagents: Lock-free programming for the masses](https://speakerdeck.com/kayceesrk/reagents-lock-free-programming-for-the-masses), Aug 2016. ([video](https://www.youtube.com/watch?v=qRWTws_YPBA)).
 * [Arrows and Reagents](https://speakerdeck.com/kayceesrk/arrows-and-reagents), Mar 2016.
 * [Concurrent & Multicore OCaml: A deep dive](https://speakerdeck.com/kayceesrk/concurrent-and-multicore-ocaml-a-deep-dive), Jan 2016.
