@@ -12,6 +12,6 @@ Instructions for building packages & publishing on `multicore-opam`. This is bas
 * Publish documentation using `topkg publish doc --dist-version=0.1`.
 * Create the opam entry for the package. `topkg opam pkg --dist-version=0.1 --pkg-version=0.1`.
 * Copy the directory `_build/<package>.0.1` to `multicore-opam/packages/<package>/`. Add a file named `findlib` under `<package>.0.1` with a single line `<package>`. 
-* `git add` the new directory to `multicore-opam`.
+* `git add` the new directory to `multicore-opam`.das
 * Rebuild `multicore-opam` repo index: `opam-admin make --index`.
 * Push the updates to the `multicore-opam` remote.
