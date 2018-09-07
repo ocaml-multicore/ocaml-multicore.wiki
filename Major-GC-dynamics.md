@@ -39,8 +39,6 @@ are those that are live, as well as any that became dead during the
 last cycle but have not been collected yet. The former will be marked
 during the current cycle, but the latter will not.
 
-    unmarked[n] = live[n] + unmarked'[n]
-
 The statistics computed by the allocator will tell us, at the end of every GC cycle, how many words are in the heap and how many of those are in use. That is, we get (since `garbage'[n]` = 0):
 
     words_in_heap'[n] = free'[n] + marked'[n] + unmarked'[n]
