@@ -147,7 +147,7 @@ Linux's dynamic loader also destroys r10. The rest are passed on the stack, left
 
 There are no user-visible changes to the OCaml-C calling convention, however the mechanics of preparing these calls has changed in multicore due to the runtime managing OCaml's stacks which necessitates switching to the C stack for calls to C.
 
-https://github.com/ocamllabs/ocaml-multicore/blob/master/asmcomp/amd64/emit.mlp#L593 contains the bulk of the changes and deals with three cases for OCaml-C calls.
+https://github.com/ocamllabs/ocaml-multicore/blob/b6d624f832f2e6f72b2d4a2ae4919f1830d97582/asmcomp/amd64/emit.mlp#L593 contains the bulk of the changes and deals with three cases for OCaml-C calls.
 
 The first is when there are arguments on the stack. These are copied from the OCaml stack to the C stack so the caller finds them in the expected place. The bounds of the stack region are stored in the `r12` and `r13` registers and then `caml_c_call_stack_args` is called which saves the OCaml stack, switches to the C stack, copies the arguments over and the performs the call. On return, it restores the registers, switches the stack and jumps back.
 
