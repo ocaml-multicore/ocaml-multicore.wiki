@@ -143,6 +143,18 @@ Linux's dynamic loader also destroys r10. The rest are passed on the stack, left
  * xmm0 - xmm9: OCaml floating-point function arguments
  * xmm0: OCaml floating-point function result
 
+## C calling convention
+
+There are no user-visible changes to the OCaml-C calling convention, however the mechanics of preparing these calls has changed in multicore due to the runtime managing OCaml's stacks which necessitates switching to the C stack for calls to C.
+
+https://github.com/ocamllabs/ocaml-multicore/blob/master/asmcomp/amd64/emit.mlp#L593 contains the bulk of the changes and deals with three cases for OCaml-C calls.
+
+The first is when there are arguments on the stack. These are copied from the OCaml stack to the C stack so the caller finds them in the expected place. The bounds of the stack region are stored in the `r12` and `r13` registers and then `caml_c_call_stack_args` is called which saves the OCaml stack, switches to the C stack, copies the arguments over and the performs the call. On return, it restores the registers, switches the stack and jumps back.
+
+The second case is when there are no arguments on the stack but the C call is `alloc` (alloc here really stands for allocation, calling gc, throwing exceptions). Here we call [`caml_c_call`](https://github.com/ocamllabs/ocaml-multicore/asmrun/amd64.S#L552), this takes care of saving the registers so the GC can find roots before switching stacks to the C stack and calling the function.
+
+The final case is when there are no arguments on the stack and the C call is not `alloc`. Here the pointer to the OCaml stack (`rsp`) is saved in `rbp`, `rsp` is changed to the domain field `Domain_c_stack` and the C function is then called. On return, we restore `rsp` from `rbp`.
+
 # ABI: Unix on aarch64
 
 ## OCaml register map
