@@ -1,4 +1,4 @@
-Welcome to the Multicore OCaml development wiki! The goal of Multicore OCaml is to add shared memory multicore parallelism to OCaml. The sidebar has links to design/implementation notes. Below is a collection of resources elsewhere on the web relating to Multicore OCaml development.
+Welcome to the Multicore OCaml development wiki! The goal of Multicore OCaml is to add concurrency and shared-memory multicore parallelism to OCaml. The sidebar has links to design/implementation notes. Below is a collection of resources elsewhere on the web relating to Multicore OCaml development.
 
 ## Getting Started
 
@@ -22,9 +22,14 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 * [Effective Concurrency with Algebraic Effects](http://kcsrk.info/slides/OCaml15.pdf), OCaml workshop, Sep 2015.
 * [Multicore OCaml](https://www.cl.cam.ac.uk/~sd601/papers/multicore_slides.pdf), OCaml workshop, Sep 2014. ([video](https://www.youtube.com/watch?v=FzmQTC_X5R4&list=UUP9g4dLR7xt6KzCYntNqYcw)).
 
-## Repos
+## Libraries
 
-* [Aeio](https://github.com/kayceesrk/ocaml-aeio): Asynchronous effect-based IO.
-* [effects-examples](https://github.com/kayceesrk/ocaml-eff-example): A collection of algebraic effects and handlers examples. 
+* [Domainslib](https://github.com/ocaml-multicore/domainslib): Parallel programming library for Multicore OCaml.
 * [Reagents](https://github.com/ocamllabs/reagents): A composable lock-free synchronization library for Multicore OCaml.
-* [OCaml-effects](https://github.com/ocamllabs/ocaml-effects): OCaml with support for (unchecked) algebraic effects and handlers. Multicore OCaml story is composed of two parts: concurrency (through algebraic effects and handlers) and parallelism (through domains and a new multicore GC). `OCaml-effects` is vanilla OCaml with algebraic effects but without parallelism support.
+* [Aeio](https://github.com/kayceesrk/ocaml-aeio): Asynchronous effect-based IO.
+
+## Other Repos
+
+* [effects-examples](https://github.com/kayceesrk/ocaml-eff-example): A collection of algebraic effects and handlers examples.
+* [sandmark](https://github.com/ocaml-bench/sandmark/): A benchmark suite for sequential and parallel OCaml programs. 
+* [multicore-opam](https://github.com/ocaml-multicore/multicore-opam): An OPAM repo for multicore OCaml specific libraries.
