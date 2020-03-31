@@ -33,3 +33,4 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 * [effects-examples](https://github.com/kayceesrk/ocaml-eff-example): A collection of algebraic effects and handlers examples.
 * [sandmark](https://github.com/ocaml-bench/sandmark/): A benchmark suite for sequential and parallel OCaml programs. 
 * [multicore-opam](https://github.com/ocaml-multicore/multicore-opam): An OPAM repo for multicore OCaml specific libraries.
+* [CUFP Effect Handlers tutorial](https://github.com/ocamllabs/ocaml-effects-tutorial): A tutorial that aims to teach how to program with effect handlers in OCaml. 
