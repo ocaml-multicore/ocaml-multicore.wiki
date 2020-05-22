@@ -1,3 +1,5 @@
+**Note:** This page has been superseded by the PLDI 2018 paper [Bounding Data Races in Space and Time](https://kcsrk.info/papers/pldi18-memory.pdf). 
+
 # The OCaml memory model
 
 This is the (draft!) memory model for multicore OCaml, which answers
