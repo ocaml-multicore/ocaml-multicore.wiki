@@ -1,0 +1,20 @@
+## Concurrency and parallelism
+
+There are two important types of computation that multicore OCaml is trying to better support:
+ - _Concurrency_ is how we partition multiple computations such that they can run in overlapping time periods rather than strictly sequentially. OCaml already has excellent support for concurrency in a single heap – for example explicitly via user libraries such as [Lwt](https://github.com/ocsigen/lwt) or [Async](https://github.com/janestreet/async). The venerable OCaml [Thread module](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) is also a fine way to express concurrent computations, as each of them run with their own thread of control flow.
+ - _Parallelism_ is the act of running multiple computations simultaneously, primarily by using multiple cores on a multicore machine.
+
+## Domains and fibers/effects
+There are currently two implemented parallelism & concurrency abstractions in multicore:
+ - _Domains_ execute in parallel and are fairly heavyweight coming with their own minor heap and the synchronization required to manage a multicore minor and major GC. The [domainslib](https://github.com/ocaml-multicore/domainslib) library makes it easy to use domains to do parallel computations.
+ - _Fibers (exposed through effects)_ are light weight execution contexts with dynamic stacks that allow for flexible concurrency. Fibers are created and scheduled using effects. The continuations can be passed between domains allowing for complex schedulers to be constructed on top of the multicore runtime. For more on using effects to write concurrent systems see the articles [here](https://github.com/ocaml-multicore/ocaml-multicore/wiki#articles).
+
+## FAQ
+### _What about the Thread module?_
+Currently multicore does not have a functioning Thread implementation (work is ongoing see [#357](https://github.com/ocaml-multicore/ocaml-multicore/issues/357) & [#100](https://github.com/ocaml-multicore/ocaml-multicore/issues/100)). It is currently open what the story is for the legacy Thread module beyond a compatibility layer and how its primitives should interwork with domains and effects/fibers. 
+### _What happens with blocking (C) calls?_
+The current situation is:
+ - A domain will block if a blocking call is made. In particular no scheduling of other computations occurs.
+ - Since a domain will block if a blocking call is made, this means that if a fiber enters a blocking C call then any scheduling done in that domain will block until the call returns. 
+
+This is an area subject to ongoing work, for example see [#100](https://github.com/ocaml-multicore/ocaml-multicore/issues/100). One idea is that it could be desirable to present blocking C calls as effects; thus allowing rich schedulers to be written outside the runtime.
