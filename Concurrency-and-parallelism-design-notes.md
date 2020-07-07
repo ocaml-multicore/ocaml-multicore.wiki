@@ -28,8 +28,8 @@ The plan is to upstream this in chunks to mainline OCaml.  Firstly, OCaml 5.0 wi
 | System | Concurrency | Parallelism |
 | -------| ------------| ------------ |
 | Multicore OCaml (fork of OCaml, not upstream) | Concurrency via [effects](https://github.com/ocaml-multicore/effects-examples) integrated into language | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) | 
-| Upstream OCaml 5.0 (working title) | No specific support | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
-| Upstream OCaml 5.1+ | | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
+| Upstream OCaml 5.0 (working title) | No specific support beyond Thread yet | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
+| Upstream OCaml 5.1+ | TBD | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
 
 ## FAQ
 ### _What about the Thread module?_
