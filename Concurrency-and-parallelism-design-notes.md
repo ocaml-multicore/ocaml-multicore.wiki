@@ -9,17 +9,26 @@ There are some existing mechanisms to support concurrency and parallelism in OCa
 | System | Concurrency | Parallelism |
 | -------| ------------| ------------ |
 | OCaml 4.11 [Thread](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) module | Direct-style code can run concurrently, using pthreads | OCaml runtime lock, so C threads run in parallel to a single OCaml thread |
-| Lwt / Async | Code needs to use monadic interface | Single threaded but interleaves IO in parallel |
+| Lwt / Async | Code needs to use [monadic interface](https://dev.realworldocaml.org/concurrent-programming.html) | Single threaded but interleaves IO in parallel |
 | [Functory](http://functory.lri.fr/About.html) | Code needs to use [Functory modules](http://functory.lri.fr/Mini-Tutorial.html) for concurrent operations like map | Runs on multiple runtimes (on same host or distributed) |
 
+The solutions do not allow direct-style concurrency with OCaml code running on parallel cores.  The multicore OCaml project aims to solve this limitations and allow shared-memory parallel OCaml code to be written in a direct style.
+
 ## Domains and fibers/effects
+
 There are currently two implemented parallelism & concurrency abstractions in multicore:
+
  - _Domains_ execute in parallel and are fairly heavyweight coming with their own minor heap and the synchronization required to manage a multicore minor and major GC. The [domainslib](https://github.com/ocaml-multicore/domainslib) library makes it easy to use domains to do parallel computations.
  - _Fibers (exposed through effects)_ are light weight execution contexts with dynamic stacks that allow for flexible concurrency. Fibers are created and scheduled using effects. The continuations can be passed between domains allowing for complex schedulers to be constructed on top of the multicore runtime. For more on using effects to write concurrent systems see the articles [here](https://github.com/ocaml-multicore/ocaml-multicore/wiki#articles).
 
+*Note: the below is the workplan agreed with the core OCaml team, and subject to change as we progress through the upstreaming process.  Contact us if it's problematic for some reason for your usecase.*
+
+The plan is to upstream this in chunks to mainline OCaml.  Firstly, OCaml 5.0 will have the runtime 
 | System | Concurrency | Parallelism |
 | -------| ------------| ------------ |
 | Multicore OCaml (fork of OCaml, not upstream) | Concurrency via [effects](https://github.com/ocaml-multicore/effects-examples) integrated into language | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) | 
+| Upstream OCaml 5.0 (working title) | No specific support | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
+| Upstream OCaml 5.1+ | | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) |
 
 ## FAQ
 ### _What about the Thread module?_
