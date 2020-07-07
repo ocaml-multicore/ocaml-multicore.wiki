@@ -6,9 +6,9 @@ There are two important types of computation that multicore OCaml is trying to b
 
 | System | Concurrency | Parallelism |
 | -------| ------------| ------------ |
-| OCaml 4.11 [Thread](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) module | Direct-style concurrency, using pthreads | OCaml runtime lock, so C threads run in parallel to a single OCaml thread |
-| Lwt / Async | IO concurrency via monadic interface | Single threaded but interleaves IO in parallel |
-
+| OCaml 4.11 [Thread](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) module | Direct-style code can run concurrently, using pthreads | OCaml runtime lock, so C threads run in parallel to a single OCaml thread |
+| Lwt / Async | Code needs to use monadic interface | Single threaded but interleaves IO in parallel |
+| [Functory](http://functory.lri.fr/About.html) | Code needs to use [Functory modules](http://functory.lri.fr/Mini-Tutorial.html) for concurrent operations like map | Runs on multiple runtimes (on same host or distributed) | 
 
 ## Domains and fibers/effects
 There are currently two implemented parallelism & concurrency abstractions in multicore:
