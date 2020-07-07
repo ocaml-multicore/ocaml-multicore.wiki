@@ -23,7 +23,8 @@ There are currently two implemented parallelism & concurrency abstractions in mu
 
 *Note: the below is the workplan agreed with the core OCaml team, and subject to change as we progress through the upstreaming process.  Contact us if it's problematic for some reason for your usecase.*
 
-The plan is to upstream this in chunks to mainline OCaml.  Firstly, OCaml 5.0 will have the runtime 
+The plan is to upstream this in chunks to mainline OCaml.  Firstly, OCaml 5.0 will have the runtime pieces to unlock the ability to have multiple parallel threads of execution using a shared-memory runtime.  This version will _not_ have the concurrency support via effects, which we will integrate into a subsequent version of OCaml.  However, the parallel runtime will allow many of the existing concurrency mechanisms to start taking advantage of some parallelism via explicit invocation.
+
 | System | Concurrency | Parallelism |
 | -------| ------------| ------------ |
 | Multicore OCaml (fork of OCaml, not upstream) | Concurrency via [effects](https://github.com/ocaml-multicore/effects-examples) integrated into language | Parallelism via [Domain per CPU](https://github.com/ocaml-multicore/domainslib) | 
