@@ -1,3 +1,6 @@
+*Note: This page is preserved for historical reasons. We no longer require changes to the C API with the "parallel minor collector" that is the default in multicore OCaml now. See [this paper](https://arxiv.org/abs/2004.11663) for more details about the experiments that lead to this decision.  The below text applies only to the old concurrent minor collector that is 
+no longer being actively upstreamed.*
+
 While we aim to preserve backwards-compatibility with OCaml code, the multicore OCaml implementation breaks some of the API used to interface C and OCaml code. For background on this API, see [Chapter 19 of the OCaml Manual](https://caml.inria.fr/pub/docs/manual-ocaml/intfc.html).
 
 # Field access
