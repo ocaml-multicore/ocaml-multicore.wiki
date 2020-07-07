@@ -4,10 +4,10 @@ There are two important types of computation that multicore OCaml is trying to b
  - _Concurrency_ is how we partition multiple computations such that they can run in overlapping time periods rather than strictly sequentially. OCaml already has excellent support for concurrency in a single heap – for example explicitly via user libraries such as [Lwt](https://github.com/ocsigen/lwt) or [Async](https://github.com/janestreet/async). The venerable OCaml [Thread module](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) is also a fine way to express concurrent computations, as each of them run with their own thread of control flow.
  - _Parallelism_ is the act of running multiple computations simultaneously, primarily by using multiple cores on a multicore machine.
 
-System | Concurrency | Parallel |
----------------------------------
-OCaml 4.11 [Thread](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) module | Direct-style concurrency, using pthreads | OCaml runtime lock, so C threads run in parallel to a single OCaml thread
-Lwt / Async | IO concurrency via monadic interface | Single threaded but interleaves IO in parallel
+| System | Concurrency | Parallelism |
+| -------| ------------| ------------ |
+| OCaml 4.11 [Thread](https://caml.inria.fr/pub/docs/manual-ocaml/libref/Thread.html) module | Direct-style concurrency, using pthreads | OCaml runtime lock, so C threads run in parallel to a single OCaml thread |
+| Lwt / Async | IO concurrency via monadic interface | Single threaded but interleaves IO in parallel |
 
 
 ## Domains and fibers/effects
