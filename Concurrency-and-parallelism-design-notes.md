@@ -33,7 +33,11 @@ The plan is to upstream this in chunks to mainline OCaml.  Firstly, OCaml 5.0 wi
 
 ## FAQ
 ### _What about the Thread module?_
-Currently multicore does not have a functioning Thread implementation (work is ongoing see [#357](https://github.com/ocaml-multicore/ocaml-multicore/issues/357) & [#100](https://github.com/ocaml-multicore/ocaml-multicore/issues/100)). It is currently open what the story is for the legacy Thread module beyond a compatibility layer and how its primitives should interwork with domains and effects/fibers. 
+Currently multicore does not have a functioning Thread implementation (work is ongoing see [#357](https://github.com/ocaml-multicore/ocaml-multicore/issues/357) & [#100](https://github.com/ocaml-multicore/ocaml-multicore/issues/100)). 
+We are implementing systhreads with pthreads sharing a domain as in [#357](https://github.com/ocaml-multicore/ocaml-multicore/issues/357) this will give a compatibility abstraction in addition to domains and fibres/effects:
+ - each pthread sharing a domain (or domain-execution-context / "dec"): is a concurrency abstraction that allows for blocking system and C-library calls. They are less heavyweight than domains because only one dec (that is pthread sharing a domain) can be executing OCaml code in a domain at a given time. This sharing of the domain and scheduling between decs is done at the C level using the `caml_enter_blocking_section` / `caml_leave_blocking_section` calls.
+
+It is currently open what the story is for the legacy Thread module beyond a compatibility layer and how its primitives should interwork with domains and effects/fibers. 
 ### _What happens with blocking (C) calls?_
 The current situation is:
  - A domain will block if a blocking call is made. In particular no scheduling of other computations occurs.
