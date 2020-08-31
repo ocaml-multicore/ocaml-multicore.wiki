@@ -37,10 +37,15 @@ Currently multicore does not have a functioning Thread implementation (work is o
 We are implementing systhreads with pthreads sharing a domain as described in issue [#357](https://github.com/ocaml-multicore/ocaml-multicore/issues/357) and implemented in PR [#381](https://github.com/ocaml-multicore/ocaml-multicore/pull/381) this will give a compatibility abstraction in addition to domains and fibres/effects:
  - each pthread sharing a domain (or domain-execution-context / "dec"): is a concurrency abstraction that allows for blocking system and C-library calls. They are less heavyweight than domains because only one dec (that is pthread sharing a domain) can be executing OCaml code in a domain at a given time. This sharing of the domain and scheduling between decs is done at the C level using the `caml_enter_blocking_section` / `caml_leave_blocking_section` calls.
 
-It is currently open what the story is for the legacy Thread module beyond a compatibility layer and how its primitives should interwork with domains and effects/fibers. 
+It is currently open what the story is for the legacy Thread module beyond a compatibility layer and how its primitives should interwork with domains and effects/fibers.
+
 ### _What happens with blocking (C) calls?_
 The current situation is:
  - A domain will block if a blocking call is made. In particular no scheduling of other computations occurs.
  - Since a domain will block if a blocking call is made, this means that if a fiber enters a blocking C call then any scheduling done in that domain will block until the call returns. 
 
 This is an area subject to ongoing work, for example see [#100](https://github.com/ocaml-multicore/ocaml-multicore/issues/100). One idea is that it could be desirable to present blocking C calls as effects; thus allowing rich schedulers to be written outside the runtime.
+
+### How many domains should run on a host?
+
+The GC is designed to work best when `num_domains <= num_cores`, as the runtime has additional state per-domain to manage the garbage collector.  There are synchronisations required between domains during a minor collection and the end of a major cycle.  Therefore, although domains map to system (p)threads, they are considered a more heavyweight abstraction in OCaml.
