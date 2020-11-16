@@ -223,7 +223,8 @@ TODO
 ## More tools:
 
 - [pmp](https://github.com/ygrek/scraps): pmp is a simple tool that will aggregate the backtraces of a given program for a given number of interval, and print the result.
-  This can be useful when the program deadlocks and the program cannot be observed under `rr`.
+  This can be useful when the program deadlocks and the program's faulty behaviour cannot be observed under `rr`.
+
   This can also provide a simple look into what a program spend the more time executing, acting as a profiler.
   Example:
     ```
@@ -235,4 +236,5 @@ TODO
     ```
     In this example, the first column count the number of time this specific backtrace was seen when the program was observed by pmp through gdb.
     The most occurrences shown are happening in the backup_thread (which is fine, as indeed the backup threads are most likely to do that.).
-    However the second most observe backtrace in our threads are executing a call to malloc, allocating a block on the major heap, indicating that our program may be allocating a lot to the major heap.
+
+    However the second most observed backtrace in our threads are executing a call to malloc, allocating a block on the major heap, indicating that our program may be allocating a lot to the major heap.
