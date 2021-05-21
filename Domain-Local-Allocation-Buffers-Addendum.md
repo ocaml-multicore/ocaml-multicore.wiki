@@ -45,8 +45,8 @@ The initial implementation lies here: [sadiqj/ocaml-multicore#dlabs_4.12](https:
 Benchmark results for this implementation showed that, while we indeed managed to cut down the number of minor collections in most instances,
 we were seeing slowdowns in a few select benchmarks. (`test_decompress_multicore` and `spectralnorm2`)
 
-More specifically, a higher core count seemed to inflict a heavier penalty on the program.
-[TODO: link Tom's results]
+More specifically, a higher core count seemed to inflict a heavier penalty on the program; 
+some results [here](https://github.com/ocaml-multicore/ocaml-multicore/pull/508#issuecomment-836692108).
 
 We did not see any evidence at this stage that this penalty was induced by the runtime code.
 
@@ -56,9 +56,7 @@ Replacing the usage of `mmap` and the `commit/decommit` mechanism by `malloc`: [
 
 @ctk21 emitted the hypothesis that perhaps we were mishandling the `mmap` portion of our code,
 and wanted to verify what would happen if we were to rely on `malloc` (be it the standard implementation, or an external implementation like `mimalloc` and friends.)
-We did not see improvements (besides very slight ones for `test_decompress_multicore`).
-
-[TODO: more screenshots].
+We did not see improvements (besides very slight ones for `test_decompress_multicore`); results [here](https://github.com/ocaml-multicore/ocaml-multicore/pull/508#issuecomment-838108839).
 
 Looking into `perf` results for `spectralnorm2` (64 cores, on `sherwood`, Zen2 AMD machine),
 we noticed the cache-miss rate was considerably higher for the `dlabs` branch than it was for our baseline branch.
@@ -195,7 +193,8 @@ depending on the minor heap size.
 - Take the [prefetching](https://github.com/sadiqj/ocaml-multicore/tree/dlabs_prefetch)
   experiment, port it to the current Multicore design ?
 
-- [CILK](https://cilkplus.github.io/) style work stealing?
+- Have domains own a chunk of minor heap, but allow other domains to 'steal' heap 
+  similar to [CILK](https://cilkplus.github.io/) style  work stealing?
 
 - Understanding the rationale of the issues we are seeing on DLABs,
   we are bound to have similar issues down the path, and virtual memory tricks
