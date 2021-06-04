@@ -26,7 +26,7 @@ There is an OPAM remote in [ocamllabs/multicore-opam](https://github.com/ocamlla
 
 * [Domainslib](https://github.com/ocaml-multicore/domainslib): Parallel programming library for Multicore OCaml.
 * [Reagents](https://github.com/ocamllabs/reagents): A composable lock-free synchronization library for Multicore OCaml.
-* [Aeio](https://github.com/kayceesrk/ocaml-aeio): Asynchronous effect-based IO.
+* [Eio](https://github.com/ocaml-multicore/eio): Effects based parallel IO for Multicore OCaml.
 
 ## Other Repos
 
