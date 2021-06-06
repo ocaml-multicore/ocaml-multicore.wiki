@@ -2,7 +2,7 @@ What guarantees should Multicore OCaml provide when multiple domains concurrentl
 
 ## No thread-safety by default
 
-Even with parallelism support, majority of programs in OCaml will still be sequential. Hence, Multicore OCaml will not make the stdlib thread-safe by default as this would introduce overheads even for sequential programs. 
+Even with parallelism support, the majority of programs in OCaml will still be sequential. Hence, Multicore OCaml will not make the stdlib thread-safe by default as this would introduce overheads even for sequential programs. 
 
 ## Separate Parallel Programming library
 
@@ -20,4 +20,5 @@ Another good example is the [Lazy](https://ocaml.org/api/Lazy.html) values. Lazy
 
 Similarly, [weak arrays](https://github.com/ocaml-multicore/ocaml-multicore/blob/4.12%2Bdomains%2Beffects/stdlib/weak.mli) and [ephemerons](https://github.com/ocaml-multicore/ocaml-multicore/blob/4.12%2Bdomains%2Beffects/stdlib/ephemeron.mli) have been re-implemented to be type-safe, but one may observe non-trivial behaviours when weak arrays and ephemerons are updated concurrently by multiple domains due to the concurrent GC. It is recommended that weak arrays and ephemerons are properly synchronised using a `Mutex.t` if they need to be used with multiple domains.
 
-## Observationally pure interfaces remain so 
+## Observationally pure interfaces remain so
+
