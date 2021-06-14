@@ -10,7 +10,7 @@ For parallel programming, Multicore OCaml stdlib provides low-level interfaces s
 
 ## Type-safety under data races 
 
-OCaml encourages the use of mutability using ref cells, mutable record fields, and arrays. For parallel programs using such _non-atomic_ mutable values, Multicore OCaml also ensures DRF-SC property -- any data race free program will have sequential consistency semantics. But given the need to preserve type-safety in OCaml, unlike C++, and similar to Java, even racy programs have [well-defined semantics](https://kcsrk.info/papers/pldi18-memory.pdf).
+OCaml encourages the use of mutability using ref cells, mutable record fields, and arrays. For parallel programs using such _non-atomic_ mutable values, Multicore OCaml also ensures DRF-SC property -- any data race free program will have sequential consistency semantics. But given the need to preserve type-safety in OCaml, unlike C++, and similar to Java, even racy programs have [well-defined semantics](https://kcsrk.info/papers/pldi18-memory.pdf) that preserves type-safety. 
 
 ## Type-safety but not thread-safety for mutable data structures -- No crashes!
 
