@@ -10,3 +10,11 @@ The ecosystem engineering tasks for multicore are:
 3. Triage the failure to identify whether it is a failure in the library or the multicore compiler.
 4. File issues in the corresponding Github repos.
 5. Propose fixes (as PRs) to the libraries and the compiler if they are small.
+
+QA assistance for multicore:
+
+1. Investigate failures thrown up by our opam health check monitoring and deeper package testsuite runs with multicore. Determine if the issue is a problem for the package maintainer or the multicore compiler. 
+2. File issues and work with the relevant team (external or multicore) to get it fixed by producing reproducible test cases possibly even identifying the subsystem where the problem is occurring.
+3. Help organise and link ocaml-multicore bug reports such that issues are correctly linked or merged. 
+4. Provide support to the multicore team in understanding which bugs and/or features external packages require in order to function well. 
+5. Work with the OCLC CI team to ensure that the multicore CI systems are running as expected. 
