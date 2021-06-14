@@ -2,6 +2,14 @@ This page aims to be an informal collection of tricks and commands to troublesho
 
 Tools used includes `gdb`, [rr](https://github.com/rr-debugger/rr) and `perf`. All examples assume the usage of Linux as the target OS for your Multicore OCaml build.
 
+## Version information
+It can be useful to know which version of multicore you are running; `domains` vs `domains+effects` along with the build hash. It can be obtained with:
+```
+$ ocamlrun -version
+The OCaml runtime, version 4.12.0+multicore
+Built with git hash '7cf34ba1e' on branch '4.12+domains+effects' with tag '<tag unavailable>'
+```
+
 ## Heap verification and debug mode
 
 One thing you may want to do first when facing a segmentation fault (especially in a location that is related to the garbage collector), is to use the debug runtime and the heap verification mode of OCaml.
