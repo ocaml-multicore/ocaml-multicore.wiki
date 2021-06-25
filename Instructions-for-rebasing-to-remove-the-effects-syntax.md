@@ -5,7 +5,7 @@ To release the `4.xx+domains` variant, we need to rebase the effects syntax remo
 - build this compiler fresh: `make distclean && configure && make`
 - now checkout the `4.xx+domains` branch: `git checkout 4.xx+domains` 
 - now rebase the `4.xx+domains` branch onto `4.xx+domains+effects`: `git rebase 4.xx+domains+effects`
-- this rebase can & is likely to conflict on the bootstrap files (`boot/ocamlc`, etc). You should take the `4.xx+domains+effects` versions of these files (`git checkout 4.xx+domains+effects -- boot/ocaml*`)
+- this rebase can & is likely to conflict on the bootstrap files (`boot/ocamlc`, etc). You should take the `4.xx+domains+effects` versions of these files (`git checkout 4.xx+domains+effects -- boot/ocaml{c,lex}`)
 - resolve any other remaining conflicts in the code with the removal of effects that might have occurred
 - now follow the standard bootstrapping procedure: `make coreall && make bootstrap`
 - add the bootstrap files and complete the git rebase conflict resolution
