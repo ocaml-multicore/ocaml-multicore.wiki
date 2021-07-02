@@ -12,14 +12,13 @@ There is an OPAM remote in [ocaml-multicore/multicore-opam](https://github.com/o
 * [Multicore OCaml memory model](http://kcsrk.info/papers/pldi18-memory.pdf), PLDI, June 2018: Describes the memory model for multicore OCaml programs. This memory model is much simpler than existing language memory models such as Java or C/C++11 without sacrificing performance. 
 * [Concurrent System Programming with Effect Handlers](http://kcsrk.info/papers/system_effects_feb_18.pdf), TFP, February 2018: Using effect handler for writing concurrent programs that interacts with the operating system.
 * [Multicore OCaml](https://ocaml.org/meetings/ocaml/2014/ocaml2014_1.pdf), OCaml workshop, September 2014.
-* [Multicore Runtime](https://github.com/ocamllabs/compiler-hacking/wiki/OCaml-Multicore-Runtime), March 2014: Initial design document for multicore OCaml. The GC design mostly remains the same.
 
 ## Blog Posts
 
 * [Introducing parallelism in Lwt with Multicore OCaml](https://sudha247.github.io/2020/10/01/lwt-multicore/), October 2020: Introduction to experimental multicore Lwt primitives for offloading CPU intensive tasks.
 * [Effective concurrency with Algebraic Effects](http://kcsrk.info/ocaml/multicore/2015/05/20/effects-multicore/), May 2015: A gentle introduction to concurrency story of Multicore OCaml.
 * [Pearls of Algebraic Effects and Handlers](http://kcsrk.info/ocaml/multicore/effects/2015/05/27/more-effects/), May 2015: More examples illustrating the power of algebraic effects and handlers abstraction.
-
+* [Multicore Runtime](https://github.com/ocamllabs/compiler-hacking/wiki/OCaml-Multicore-Runtime), March 2014: Initial design document for multicore OCaml. The concurrent minor collector is no longer actively developed, stop-the-world parallel minor collector is the default one.
 
 ## Talks
 
