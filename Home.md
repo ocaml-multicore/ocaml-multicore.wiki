@@ -15,6 +15,7 @@ There is an OPAM remote in [ocaml-multicore/multicore-opam](https://github.com/o
 
 ## Blog Posts
 
+* [Adapting the OCaml Ecosystem for Multicore OCaml](https://segfault.systems/blog/2021/adapting-to-multicore/), August 2021: Takes readers through changes necessary for a smooth trasition to Multicore.
 * [Introducing parallelism in Lwt with Multicore OCaml](https://sudha247.github.io/2020/10/01/lwt-multicore/), October 2020: Introduction to experimental multicore Lwt primitives for offloading CPU intensive tasks.
 * [Effective concurrency with Algebraic Effects](http://kcsrk.info/ocaml/multicore/2015/05/20/effects-multicore/), May 2015: A gentle introduction to concurrency story of Multicore OCaml.
 * [Pearls of Algebraic Effects and Handlers](http://kcsrk.info/ocaml/multicore/effects/2015/05/27/more-effects/), May 2015: More examples illustrating the power of algebraic effects and handlers abstraction.
@@ -22,6 +23,9 @@ There is an OPAM remote in [ocaml-multicore/multicore-opam](https://github.com/o
 
 ## Talks
 
+* [Experiences with Effects in OCaml](https://icfp21.sigplan.org/details/ocaml-2021-papers/16/Experiences-with-Effects), August 2021. ([video](https://watch.ocaml.org/videos/watch/74ece0a8-380f-4e2a-bef5-c6bb9092be89))
+* [Parafuzz: Coverage-guided Property Fuzzing for Multicore OCaml programs](https://icfp21.sigplan.org/details/ocaml-2021-papers/9/Parafuzz-Coverage-guided-Property-Fuzzing-for-Multicore-OCaml-programs), August 2021. ([video](https://watch.ocaml.org/videos/watch/c0d591e0-91c9-4eaa-a4d7-c4f514de0a57))
+* [Adapting the OCaml Ecosystem for Multicore OCaml](https://icfp21.sigplan.org/details/ocaml-2021-papers/7/Adapting-the-OCaml-ecosystem-for-Multicore-OCaml), August 2021. ([video](https://watch.ocaml.org/videos/watch/629b89a8-bbd5-490d-98b0-d0c740912b02))
 * [Effective Programming in OCaml](https://kcsrk.info/slides/jet_brains_21.pdf), April 2021. ([video](https://www.youtube.com/watch?v=plFFZcqBOyk))
 * [Multicore OCaml -- what's coming in 2021](https://speakerdeck.com/kayceesrk/multicore-ocaml-whats-coming-in-2021), December 2020. ([video](https://www.youtube.com/watch?v=mel76DFerL0))
 * [Parallelising your OCaml code with Multicore OCaml](https://github.com/ocaml-multicore/multicore-talks/blob/master/ocaml2020-workshop-parallel/slides-with-speaker-notes.pdf), August 2020. ([video](https://www.youtube.com/watch?v=Z7YZR1q8wzI))
