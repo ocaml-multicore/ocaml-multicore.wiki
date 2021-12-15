@@ -1,8 +1,8 @@
 Welcome to the Multicore OCaml development wiki! The goal of Multicore OCaml is to add concurrency and shared-memory multicore parallelism to OCaml. The sidebar has links to design/implementation notes. Below is a collection of resources elsewhere on the web relating to Multicore OCaml development.
 
-## Getting Started
+## Multicore Monthlies
 
-There is an OPAM remote in [ocaml-multicore/multicore-opam](https://github.com/ocaml-multicore/multicore-opam) that provides new compiler switches with the multicore-enabled functionality.  See the [README](https://github.com/ocaml-multicore/multicore-opam/blob/master/README.md) for instructions.
+[Multicore Monthlies](https://discuss.ocaml.org/tag/multicore-monthly) is a monthly newsletter that describes the latest developments in the Multicore OCaml compiler, libraries, and the ecosystem.
 
 ## Papers
 
